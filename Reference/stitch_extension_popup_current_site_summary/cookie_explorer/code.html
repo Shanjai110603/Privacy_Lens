@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cookie Explorer</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1349ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101522",
+                        "surface-dark": "#1e2433",
+                        "surface-light": "#ffffff",
+                        "border-dark": "#232c48",
+                        "border-light": "#e2e8f0",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for data heavy tables */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #323f67; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5a85; 
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-border-light dark:border-border-dark px-6 py-3 bg-surface-light dark:bg-surface-dark z-20 shadow-sm">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-size: 24px;">cookie</span>
+</div>
+<div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Cookie Explorer</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Forensic Dashboard</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-9 px-4 bg-primary text-white text-sm font-bold shadow-md hover:bg-blue-600 transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+<span class="truncate">Scan</span>
+</button>
+<button class="flex items-center justify-center gap-2 overflow-hidden rounded-lg h-9 px-4 bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/20 text-sm font-bold transition-colors">
+<span class="material-symbols-outlined">delete_forever</span>
+<span class="truncate">Nuke All</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Controls & Table -->
+<div class="flex-1 flex flex-col min-w-0 border-r border-border-light dark:border-border-dark bg-background-light dark:bg-background-dark">
+<!-- Hero / Stats Section -->
+<div class="px-6 py-6 border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark relative overflow-hidden">
+<!-- Abstract background pattern -->
+<div class="absolute inset-0 opacity-5 dark:opacity-10 pointer-events-none" data-alt="Subtle dot grid pattern background" style="background-image: radial-gradient(#1349ec 1px, transparent 1px); background-size: 24px 24px;"></div>
+<div class="relative flex flex-wrap gap-6 items-center justify-between">
+<div class="flex flex-col">
+<h1 class="text-2xl font-bold tracking-tight mb-1">Forensic Overview</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm max-w-lg">Scanning active browser storage. 12 potential vulnerabilities detected across 4 domains.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-900/30 rounded-lg p-3 min-w-[120px]">
+<p class="text-xs text-blue-600 dark:text-blue-400 font-semibold uppercase tracking-wider">Total</p>
+<p class="text-2xl font-bold text-blue-700 dark:text-blue-300">142</p>
+</div>
+<div class="bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-900/30 rounded-lg p-3 min-w-[120px]">
+<p class="text-xs text-green-600 dark:text-green-400 font-semibold uppercase tracking-wider">Secure</p>
+<p class="text-2xl font-bold text-green-700 dark:text-green-300">128</p>
+</div>
+<div class="bg-orange-50 dark:bg-orange-900/20 border border-orange-100 dark:border-orange-900/30 rounded-lg p-3 min-w-[120px]">
+<p class="text-xs text-orange-600 dark:text-orange-400 font-semibold uppercase tracking-wider">Insecure</p>
+<p class="text-2xl font-bold text-orange-700 dark:text-orange-300">14</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters & Search -->
+<div class="px-6 py-4 flex flex-col gap-4 bg-background-light dark:bg-background-dark">
+<div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+<!-- Search -->
+<label class="relative flex w-full md:max-w-md h-10 group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400 group-focus-within:text-primary">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="block w-full rounded-lg border-0 py-2 pl-10 pr-3 text-slate-900 dark:text-white bg-white dark:bg-surface-dark ring-1 ring-inset ring-slate-300 dark:ring-border-dark placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 shadow-sm" placeholder="Search by domain, name, or value..." value=""/>
+</label>
+<!-- Filter Chips -->
+<div class="flex gap-2 overflow-x-auto pb-1 md:pb-0 no-scrollbar w-full md:w-auto">
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-lg bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark px-3 hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-[18px]">public</span>
+<span class="text-slate-600 dark:text-slate-300 text-xs font-medium">3rd Party</span>
+</button>
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-lg bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 px-3 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-orange-500 text-[18px]">lock_open</span>
+<span class="text-orange-700 dark:text-orange-300 text-xs font-medium">Show Insecure</span>
+</button>
+<button class="flex h-8 shrink-0 items-center gap-2 rounded-lg bg-white dark:bg-surface-dark border border-slate-200 dark:border-border-dark px-3 hover:border-primary/50 transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary text-[18px]">verified_user</span>
+<span class="text-slate-600 dark:text-slate-300 text-xs font-medium">Secure Only</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="flex-1 overflow-auto px-6 pb-6">
+<div class="rounded-lg border border-slate-200 dark:border-border-dark bg-white dark:bg-surface-dark shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-[#192033] sticky top-0 z-10 shadow-sm">
+<tr>
+<th class="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-[20%]">Name</th>
+<th class="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-[25%]">Domain</th>
+<th class="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-[15%]">Flags</th>
+<th class="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-[20%]">Expiry</th>
+<th class="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-[10%]">Size</th>
+<th class="px-4 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right w-[10%]">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-border-dark">
+<!-- Row 1: Selected State -->
+<tr class="bg-primary/5 dark:bg-primary/10 border-l-4 border-l-primary cursor-pointer hover:bg-primary/10 transition-colors group">
+<td class="px-4 py-3">
+<div class="font-mono text-sm font-medium text-slate-900 dark:text-white">session_id</div>
+</td>
+<td class="px-4 py-3">
+<div class="text-sm text-slate-600 dark:text-slate-300">.dashboard.google.com</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex gap-1.5">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20" title="Secure">
+<span class="material-symbols-outlined text-[14px] mr-1">lock</span> Sec
+                                        </span>
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20" title="HttpOnly">
+<span class="material-symbols-outlined text-[14px] mr-1">code</span> Http
+                                        </span>
+</div>
+</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">2025-10-10</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">128 B</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-2 opacity-100">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Inspect">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Insecure -->
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-dark/50 border-l-4 border-l-transparent transition-colors cursor-pointer">
+<td class="px-4 py-3">
+<div class="font-mono text-sm font-medium text-slate-900 dark:text-white">tracking_pixel_v2</div>
+</td>
+<td class="px-4 py-3">
+<div class="text-sm text-slate-600 dark:text-slate-300">.ad-server-network.net</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex gap-1.5">
+<span class="inline-flex items-center rounded-md bg-orange-50 dark:bg-orange-500/10 px-2 py-1 text-xs font-medium text-orange-700 dark:text-orange-400 ring-1 ring-inset ring-orange-600/20">
+<span class="material-symbols-outlined text-[14px] mr-1">warning</span> Insecure
+                                        </span>
+</div>
+</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">Session</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">45 B</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Standard -->
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-dark/50 border-l-4 border-l-transparent transition-colors cursor-pointer group">
+<td class="px-4 py-3">
+<div class="font-mono text-sm font-medium text-slate-900 dark:text-white">user_preferences</div>
+</td>
+<td class="px-4 py-3">
+<div class="text-sm text-slate-600 dark:text-slate-300">.example-shop.com</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex gap-1.5">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">
+<span class="material-symbols-outlined text-[14px] mr-1">lock</span> Sec
+                                        </span>
+</div>
+</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">2024-12-31</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">210 B</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-dark/50 border-l-4 border-l-transparent transition-colors cursor-pointer group">
+<td class="px-4 py-3">
+<div class="font-mono text-sm font-medium text-slate-900 dark:text-white">_ga</div>
+</td>
+<td class="px-4 py-3">
+<div class="text-sm text-slate-600 dark:text-slate-300">.analytics.google.com</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex gap-1.5">
+<span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-slate-800 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 ring-1 ring-inset ring-slate-500/10">
+                                            None
+                                        </span>
+</div>
+</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">2026-05-15</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">48 B</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-surface-dark/50 border-l-4 border-l-transparent transition-colors cursor-pointer group">
+<td class="px-4 py-3">
+<div class="font-mono text-sm font-medium text-slate-900 dark:text-white">auth_token</div>
+</td>
+<td class="px-4 py-3">
+<div class="text-sm text-slate-600 dark:text-slate-300">.internal-dash.io</div>
+</td>
+<td class="px-4 py-3">
+<div class="flex gap-1.5">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20" title="Secure">
+<span class="material-symbols-outlined text-[14px] mr-1">lock</span> Sec
+                                        </span>
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-500/10 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20" title="HttpOnly">
+<span class="material-symbols-outlined text-[14px] mr-1">code</span> Http
+                                        </span>
+</div>
+</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">2024-08-20</td>
+<td class="px-4 py-3 text-sm text-slate-500 dark:text-slate-400 font-mono">1.2 KB</td>
+<td class="px-4 py-3 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors p-1">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Sticky Footer Status Bar -->
+<div class="px-6 py-2 bg-white dark:bg-surface-dark border-t border-border-light dark:border-border-dark flex justify-between items-center text-xs text-slate-500 dark:text-slate-400">
+<div class="flex gap-4">
+<span>Items: 142</span>
+<span>Total Size: 45.2 KB</span>
+</div>
+<div class="flex gap-2 items-center">
+<div class="size-2 rounded-full bg-green-500 animate-pulse"></div>
+<span>System Active</span>
+</div>
+</div>
+</div>
+<!-- Right Panel: Inspector (Mocked as active) -->
+<div class="w-[400px] bg-white dark:bg-surface-dark border-l border-border-light dark:border-border-dark flex flex-col shadow-xl z-10 shrink-0">
+<!-- Inspector Header -->
+<div class="p-5 border-b border-border-light dark:border-border-dark flex justify-between items-start bg-slate-50 dark:bg-[#151b28]">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white font-mono break-all">session_id</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="material-symbols-outlined text-slate-400 text-sm">public</span>
+<p class="text-sm text-primary font-medium">.dashboard.google.com</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-5 space-y-6">
+<!-- Security Audit Card -->
+<div class="bg-green-50 dark:bg-green-500/5 rounded-lg border border-green-100 dark:border-green-500/20 p-4">
+<h4 class="text-sm font-bold text-green-800 dark:text-green-400 mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">verified_user</span>
+                        Security Audit Passed
+                    </h4>
+<div class="space-y-2">
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">Secure Flag</span>
+<span class="flex items-center gap-1 text-green-700 dark:text-green-400 font-medium text-xs bg-green-100 dark:bg-green-500/20 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">check</span> Valid
+                            </span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">HttpOnly Flag</span>
+<span class="flex items-center gap-1 text-green-700 dark:text-green-400 font-medium text-xs bg-green-100 dark:bg-green-500/20 px-2 py-0.5 rounded">
+<span class="material-symbols-outlined text-[14px]">check</span> Valid
+                            </span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-slate-600 dark:text-slate-400">SameSite</span>
+<span class="text-slate-700 dark:text-slate-300 font-mono">Lax</span>
+</div>
+</div>
+</div>
+<!-- Raw Value -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">Content Value</h4>
+<button class="text-xs text-primary hover:text-blue-400 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">content_copy</span> Copy
+                        </button>
+</div>
+<div class="bg-slate-100 dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg p-3 overflow-hidden group/code relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-100 dark:to-background-dark opacity-0 group-hover/code:opacity-100 pointer-events-none transition-opacity"></div>
+<p class="font-mono text-xs text-slate-600 dark:text-slate-400 break-all leading-relaxed">
+                            AlzaSyD5z_8J9K0L1M2N3O4P5Q6R7S8T9U0V1W2X3Y4Z5a6b7c8d9e0f1g2h3i4j5k6l7m8n9o0p1q2r3s4t5u6v7w8x9y0z...
+                        </p>
+</div>
+<p class="text-xs text-slate-400 mt-1 text-right">Size: 128 bytes</p>
+</div>
+<!-- Metadata Grid -->
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Metadata</h4>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-slate-50 dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+<p class="text-xs text-slate-500 mb-1">Created</p>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Oct 12, 2023</p>
+</div>
+<div class="bg-slate-50 dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark">
+<p class="text-xs text-slate-500 mb-1">Expires</p>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Oct 10, 2025</p>
+</div>
+<div class="bg-slate-50 dark:bg-background-dark p-3 rounded-lg border border-border-light dark:border-border-dark col-span-2">
+<p class="text-xs text-slate-500 mb-1">Path</p>
+<p class="text-sm font-medium font-mono text-slate-700 dark:text-slate-300">/</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Inspector Footer Actions -->
+<div class="p-4 border-t border-border-light dark:border-border-dark bg-slate-50 dark:bg-[#151b28]">
+<button class="w-full flex items-center justify-center gap-2 rounded-lg h-10 px-4 bg-white dark:bg-surface-dark border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 text-sm font-bold hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors shadow-sm">
+<span class="material-symbols-outlined">delete</span>
+                    Delete Cookie
+                </button>
+</div>
+</div>
+</main>
+</body></html>

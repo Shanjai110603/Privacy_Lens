@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; 
+                   script-src 'self'; 
+                   style-src 'self' 'unsafe-inline'; 
+                   img-src 'self' data: chrome: chrome-extension:; 
+                   connect-src 'self';">
+    <title>PrivacyLens Dashboard</title>
+    <link rel="stylesheet" href="../../styles/theme.css">
+    <style>
+        /* ================================================================
+         * DASHBOARD LAYOUT
+         * ================================================================ */
+        body {
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 220px;
+            background: var(--bg-card);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .logo svg {
+            width: 22px;
+            height: 22px;
+            color: var(--accent);
+        }
+
+        .nav {
+            padding: 12px 0;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 20px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-bg);
+            color: var(--accent);
+            border-left-color: var(--accent);
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 4px;
+        }
+
+        .theme-btn {
+            flex: 1;
+            padding: 6px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .theme-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .theme-btn.active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .theme-btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .privacy-badge {
+            margin-top: 16px;
+            font-size: 10px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .privacy-badge svg {
+            width: 12px;
+            height: 12px;
+            color: var(--safe);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px;
+            max-width: 900px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .page-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Score Overview */
+        .score-overview {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            padding: 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .score-ring {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+            background: var(--safe-bg);
+            color: var(--safe);
+            border: 4px solid var(--safe);
+            flex-shrink: 0;
+        }
+
+        .score-ring.caution {
+            background: var(--medium-bg);
+            color: var(--medium);
+            border-color: var(--medium);
+        }
+
+        .score-ring.warning {
+            background: var(--high-bg);
+            color: var(--high);
+            border-color: var(--high);
+        }
+
+        .score-ring.danger {
+            background: var(--critical-bg);
+            color: var(--critical);
+            border-color: var(--critical);
+        }
+
+        .score-details h2 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .score-details p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        /* Score Waterfall */
+        .score-waterfall {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .waterfall-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+        }
+
+        .waterfall-base {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .waterfall-deduction {
+            color: var(--critical);
+        }
+
+        .waterfall-arrow {
+            color: var(--text-muted);
+        }
+
+        .waterfall-final {
+            font-weight: 600;
+            padding: 4px 10px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+
+        /* Category Cards */
+        .category-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .category-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .category-header:hover {
+            background: var(--bg-secondary);
+        }
+
+        .category-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background: var(--bg-secondary);
+        }
+
+        .category-info {
+            flex: 1;
+        }
+
+        .category-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .category-status {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .category-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .category-badge.clean {
+            background: var(--safe-bg);
+            color: var(--safe);
+        }
+
+        .category-badge.issues {
+            background: var(--critical-bg);
+            color: var(--critical);
+        }
+
+        .category-expand {
+            color: var(--text-muted);
+            transition: transform 0.2s;
+        }
+
+        .category-item.expanded .category-expand {
+            transform: rotate(180deg);
+        }
+
+        .category-content {
+            display: none;
+            padding: 0 16px 16px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .category-item.expanded .category-content {
+            display: block;
+        }
+
+        /* Issue List */
+        .issue-list {
+            margin-top: 12px;
+        }
+
+        .issue-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .issue-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .issue-content {
+            flex: 1;
+        }
+
+        .issue-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .issue-description {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .no-issues {
+            padding: 16px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Extensions Table */
+        .extensions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .extensions-table th,
+        .extensions-table td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+
+        .extensions-table th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: var(--bg-secondary);
+        }
+
+        .extensions-table tr:hover td {
+            background: var(--bg-secondary);
+        }
+
+        .ext-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ext-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+        }
+
+        .ext-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* View Sections */
+        .view-section {
+            display: none;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <img src="../../ui/assets/logo.svg" alt="PrivacyLens" style="height: 28px; display: block;">
+            </div>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item active" data-view="trust" tabindex="0" role="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>Trust Report</span>
+            </div>
+            <div class="nav-item" data-view="extensions" tabindex="0" role="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                </svg>
+                <span>Extensions</span>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="theme-selector">
+                <button class="theme-btn" data-theme="light" title="Light mode">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                </button>
+                <button class="theme-btn" data-theme="dark" title="Dark mode">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                    </svg>
+                </button>
+                <button class="theme-btn active" data-theme="auto" title="Auto (match browser)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <path d="M8 21h8m-4-4v4" />
+                    </svg>
+                </button>
+            </div>
+            <div class="privacy-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>100% local analysis</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Trust Report View -->
+        <section id="view-trust" class="view-section active">
+            <header class="page-header">
+                <h1 class="page-title" id="site-domain">Loading...</h1>
+                <p class="page-subtitle">Privacy & Security Analysis</p>
+            </header>
+
+            <!-- Score Overview -->
+            <div class="score-overview" id="score-overview">
+                <div class="score-ring" id="score-ring">--</div>
+                <div class="score-details">
+                    <h2 id="score-label">Analyzing...</h2>
+                    <p id="score-explanation">Checking for privacy and security issues...</p>
+                    <div class="score-waterfall" id="score-waterfall">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <section class="section">
+                <div class="section-header">
+                    <h3 class="section-title">Issue Breakdown</h3>
+                </div>
+                <div class="category-list" id="category-list">
+                    <!-- Injected by JS -->
+                </div>
+            </section>
+        </section>
+
+        <!-- Extensions View -->
+        <section id="view-extensions" class="view-section">
+            <header class="page-header">
+                <h1 class="page-title">Extension Safety</h1>
+                <p class="page-subtitle">Privacy risks from installed extensions</p>
+            </header>
+
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <table class="extensions-table">
+                    <thead>
+                        <tr>
+                            <th>Extension</th>
+                            <th>Status</th>
+                            <th>Risk</th>
+                            <th>Concern</th>
+                        </tr>
+                    </thead>
+                    <tbody id="extensions-body">
+                        <!-- Injected by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="dashboard.js"></script>
+</body>
+
+</html>

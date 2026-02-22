@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Active Privacy Controls - Privacy Forensic</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1349ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101522",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased">
+<div class="flex h-screen w-full overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="flex w-64 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111522]">
+<div class="flex flex-col h-full p-4 justify-between">
+<div class="flex flex-col gap-6">
+<div class="flex flex-col px-2">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-3xl">policy</span>
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-normal">Privacy Forensic</h1>
+</div>
+<p class="text-slate-500 dark:text-[#92a0c9] text-xs font-normal pl-9">v2.4.0 • Pro Active</p>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2438] transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium leading-normal">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-[#232c48] text-primary dark:text-white border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined fill-current">shield_lock</span>
+<span class="text-sm font-medium leading-normal">Controls</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2438] transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">fact_check</span>
+<span class="text-sm font-medium leading-normal">Whitelist</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2438] transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">description</span>
+<span class="text-sm font-medium leading-normal">Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#1c2438] transition-colors group mt-4" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium leading-normal">Settings</span>
+</a>
+</nav>
+</div>
+<div class="px-2">
+<div class="bg-slate-100 dark:bg-[#1a2030] rounded-xl p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase text-slate-400">Protection Status</span>
+<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-2xl font-bold dark:text-white">98%</span>
+<span class="text-xs text-slate-500">Score</span>
+</div>
+<div class="w-full bg-slate-300 dark:bg-slate-700 h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full w-[98%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto bg-background-light dark:bg-background-dark">
+<div class="flex-1 w-full max-w-5xl mx-auto p-8 lg:p-12">
+<!-- Page Header -->
+<div class="flex flex-col gap-4 mb-10">
+<div class="flex items-center gap-3 text-sm text-primary font-medium mb-1">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<span>Back to Dashboard</span>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+<div class="flex flex-col gap-2 max-w-2xl">
+<h2 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-tight">Active Privacy Controls</h2>
+<p class="text-slate-600 dark:text-[#92a0c9] text-base leading-relaxed">
+                                Manage how this extension interacts with your browser to prevent data leakage. Changes take effect immediately.
+                            </p>
+</div>
+<div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full border border-emerald-500/20">
+<span class="material-symbols-outlined text-sm">shield</span>
+<span class="text-sm font-bold">System Secure</span>
+</div>
+</div>
+</div>
+<!-- Controls Container -->
+<div class="flex flex-col gap-6">
+<!-- Section Title -->
+<div class="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-wider mb-2">
+<span class="material-symbols-outlined text-base">cookie</span>
+<span>Cookie &amp; Data Management</span>
+</div>
+<!-- Card 1: Block 3rd Party Cookies -->
+<div class="group relative overflow-hidden rounded-xl border border-slate-200 dark:border-[#323f67] bg-white dark:bg-[#161b2c] p-6 shadow-sm hover:border-primary/50 transition-all duration-300">
+<!-- Gradient Glow -->
+<div class="absolute -right-10 -top-10 h-32 w-32 bg-primary/10 blur-3xl rounded-full pointer-events-none group-hover:bg-primary/20 transition-colors"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div class="flex flex-col gap-2 flex-1">
+<div class="flex items-center gap-3">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Block 3rd-Party Cookies</h3>
+<div class="group/tooltip relative flex items-center">
+<span class="material-symbols-outlined text-slate-400 text-lg cursor-help hover:text-primary transition-colors">info</span>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-2 bg-slate-900 text-white text-xs rounded opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all z-50 pointer-events-none text-center">
+                                            Blocks cookies set by domains other than the one you are visiting.
+                                        </div>
+</div>
+</div>
+<p class="text-slate-600 dark:text-[#92a0c9] text-sm leading-relaxed max-w-3xl">
+                                    Prevents advertisers from following you across different websites. <span class="text-amber-600 dark:text-amber-400 font-medium">Note: This may break login functionality on some older sites.</span>
+</p>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Enabled</span>
+<label class="relative flex h-[32px] w-[56px] cursor-pointer items-center rounded-full border-2 border-transparent bg-slate-200 dark:bg-[#232c48] p-0.5 has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="absolute left-0.5 h-6 w-6 rounded-full bg-white shadow-md transition-all duration-200 peer-checked:translate-x-6"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Card 2: Strip Tracking Parameters -->
+<div class="group relative overflow-hidden rounded-xl border border-slate-200 dark:border-[#323f67] bg-white dark:bg-[#161b2c] p-6 shadow-sm hover:border-primary/50 transition-all duration-300">
+<!-- Gradient Glow -->
+<div class="absolute -right-10 -top-10 h-32 w-32 bg-primary/10 blur-3xl rounded-full pointer-events-none group-hover:bg-primary/20 transition-colors"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div class="flex flex-col gap-2 flex-1">
+<div class="flex items-center gap-3">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Strip Tracking Parameters</h3>
+</div>
+<p class="text-slate-600 dark:text-[#92a0c9] text-sm leading-relaxed max-w-3xl">
+                                    Automatically removes marketing tags from URLs before they load to keep your navigation history private.
+                                </p>
+<div class="mt-2 flex flex-wrap gap-2">
+<span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#232c48] px-2 py-1 text-xs font-mono font-medium text-slate-600 dark:text-slate-300 ring-1 ring-inset ring-slate-500/10">utm_source</span>
+<span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#232c48] px-2 py-1 text-xs font-mono font-medium text-slate-600 dark:text-slate-300 ring-1 ring-inset ring-slate-500/10">fbclid</span>
+<span class="inline-flex items-center rounded-md bg-slate-100 dark:bg-[#232c48] px-2 py-1 text-xs font-mono font-medium text-slate-600 dark:text-slate-300 ring-1 ring-inset ring-slate-500/10">gclid</span>
+</div>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Enabled</span>
+<label class="relative flex h-[32px] w-[56px] cursor-pointer items-center rounded-full border-2 border-transparent bg-slate-200 dark:bg-[#232c48] p-0.5 has-[:checked]:bg-primary transition-colors duration-200">
+<input checked="" class="peer sr-only" type="checkbox"/>
+<span class="absolute left-0.5 h-6 w-6 rounded-full bg-white shadow-md transition-all duration-200 peer-checked:translate-x-6"></span>
+</label>
+</div>
+</div>
+</div>
+<!-- Section Title -->
+<div class="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-wider mb-2 mt-4">
+<span class="material-symbols-outlined text-base">fingerprint</span>
+<span>Fingerprinting</span>
+</div>
+<!-- Card 3: Canvas Fingerprint Protection (Additional Contextual Item) -->
+<div class="group relative overflow-hidden rounded-xl border border-slate-200 dark:border-[#323f67] bg-white dark:bg-[#161b2c] p-6 shadow-sm hover:border-primary/50 transition-all duration-300 opacity-80">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+<div class="flex flex-col gap-2 flex-1">
+<div class="flex items-center gap-3">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Canvas Fingerprinting Noise</h3>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/10 text-amber-500 border border-amber-500/20">Beta</span>
+</div>
+<p class="text-slate-600 dark:text-[#92a0c9] text-sm leading-relaxed max-w-3xl">
+                                    Adds subtle random noise to HTML5 Canvas elements to prevent unique browser identification without breaking rendering.
+                                </p>
+</div>
+<div class="flex items-center gap-4 shrink-0">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Disabled</span>
+<label class="relative flex h-[32px] w-[56px] cursor-pointer items-center rounded-full border-2 border-transparent bg-slate-200 dark:bg-[#232c48] p-0.5 has-[:checked]:bg-primary transition-colors duration-200">
+<input class="peer sr-only" type="checkbox"/>
+<span class="absolute left-0.5 h-6 w-6 rounded-full bg-white shadow-md transition-all duration-200 peer-checked:translate-x-6"></span>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-4">
+<button class="flex w-full sm:w-auto cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-slate-200 dark:bg-[#232c48] hover:bg-slate-300 dark:hover:bg-[#2d385c] text-slate-700 dark:text-white gap-2 text-sm font-bold leading-normal transition-colors">
+<span class="material-symbols-outlined text-lg">settings_backup_restore</span>
+<span class="truncate">Reset to Defaults</span>
+</button>
+<button class="flex w-full sm:w-auto cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 bg-transparent hover:bg-primary/10 border border-slate-300 dark:border-slate-600 hover:border-primary text-slate-700 dark:text-white gap-2 text-sm font-bold leading-normal transition-colors">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+<span class="truncate">Manage Whitelist &amp; Exceptions</span>
+</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Toast Notification (Hidden by default logic, visualized here as if just triggered) -->
+<div class="fixed bottom-6 right-6 z-50 animate-bounce" style="animation-iteration-count: 1;">
+<div class="bg-slate-900 dark:bg-primary text-white px-4 py-3 rounded-lg shadow-lg flex items-center gap-3">
+<span class="material-symbols-outlined text-green-400 dark:text-white text-xl">check_circle</span>
+<div class="flex flex-col">
+<span class="text-sm font-medium">Settings Updated</span>
+<span class="text-xs opacity-90">Tracking parameters are now stripped.</span>
+</div>
+<button class="ml-2 text-white/70 hover:text-white">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</div>
+</body></html>

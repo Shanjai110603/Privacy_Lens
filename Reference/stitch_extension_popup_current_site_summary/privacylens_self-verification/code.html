@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PrivacyLens Self-Verification</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#1349ec",
+              "background-light": "#f6f6f8",
+              "background-dark": "#101522",
+              "surface-dark": "#1a202e", 
+              "surface-dark-highlight": "#232a3b",
+            },
+            fontFamily: {
+              "display": ['Inter', "Noto Sans", "sans-serif"],
+              "mono": ['JetBrains Mono', 'Fira Code', 'monospace'],
+            },
+            borderRadius: {
+                "DEFAULT": "0.375rem", 
+                "lg": "0.5rem", 
+                "xl": "0.75rem", 
+                "2xl": "1rem",
+                "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display overflow-hidden selection:bg-primary selection:text-white">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="hidden w-64 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111522] lg:flex">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-6">
+<!-- Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-lg size-10 shadow-lg shadow-primary/20" data-alt="PrivacyLens Logo Abstract Geometric" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAxvc1dzliUNhxa2UBJwuHemyyqzZiCU3uqqJKcjSfu1XxAzptV5LjpjF_vAFbwoiWTxzDLdTl6kc2Vnc3c-sRl1RXnpSYYA2Btgk6haSoXlAWpIMl_kKY0k0lWusGrj6HzqvrBLfZC4XrLbdnbDmNQ9i57mZ6539blA2A75x7rGbux8_6DWZd_-2ZhzfhBgt-_fJxZFWXfvgDeOPkLirJHr12aHGzBQpaCUD59xRPQuI5lrtRu2SS9lG_PDVbDSoYSEIbKfsA34w");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-normal tracking-tight">PrivacyLens</h1>
+<p class="text-slate-500 dark:text-[#92a0c9] text-xs font-medium uppercase tracking-wider">Forensic Tool</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a0c9] hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a0c9] hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">travel_explore</span>
+<span class="text-sm font-medium">Forensics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-[#232c48] text-primary dark:text-white shadow-sm ring-1 ring-primary/20 dark:ring-0" href="#">
+<span class="material-symbols-outlined fill-1">verified_user</span>
+<span class="text-sm font-bold">Trust &amp; Transparency</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-[#92a0c9] hover:bg-slate-100 dark:hover:bg-surface-dark transition-colors group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+</div>
+<!-- Footer/User -->
+<div class="flex items-center gap-3 px-3 py-3 border-t border-slate-200 dark:border-slate-800 mt-auto">
+<div class="size-8 rounded-full bg-gradient-to-tr from-primary to-purple-500 flex items-center justify-center text-white text-xs font-bold">
+                        A
+                    </div>
+<div class="flex flex-col">
+<span class="text-sm font-medium dark:text-white">Admin Session</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Ver. 2.4.0 (Stable)</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Top Nav -->
+<header class="flex flex-shrink-0 items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-[#232c48] px-8 py-4 bg-white/50 dark:bg-[#111522]/80 backdrop-blur-md z-10">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="flex items-center justify-center size-8 rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">PrivacyLens Self-Verification</h2>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<button class="hidden sm:flex text-slate-500 hover:text-primary dark:text-[#92a0c9] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+<button class="hidden sm:flex text-slate-500 hover:text-primary dark:text-[#92a0c9] dark:hover:text-white transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-700 mx-2"></div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-white dark:ring-[#232c48]" data-alt="User Avatar Abstract" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCe-CxXi8etozssJnmb_jfVsJNbmavBJ6BJH19CBwDmXzNQTudFrAOqAc1as9kZMbCPZyItG_1JSnJyBP39mjl5LtdgdydACFcr4KH7n59_WyG_YZipmsDEx3Z5dnGRocz17A-Aan3-AooCbexb3sWUq8JY-q8Pfje2x011RH9pkoiD3YWPb3a0njzt4UXAefJ8vjI3Eb1oZk-LBboV-Fpf36LugTIeTl9Gt___AG5H2F3K1INYbKL_4-_woax6asuwueOyrIm2fA");'></div>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar">
+<div class="max-w-[1200px] mx-auto p-8 flex flex-col gap-8 pb-20">
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex min-w-72 flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-green-500/10 text-green-500 border border-green-500/20">Live Audit</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em]">Self-Verification Protocol</h1>
+<p class="text-slate-500 dark:text-[#92a0c9] text-sm md:text-base font-normal leading-normal font-mono">Session ID: <span class="text-primary">8F3-99A-L21</span></p>
+</div>
+<button class="flex items-center gap-2 cursor-pointer justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined text-[20px] animate-spin-slow">refresh</span>
+<span class="truncate">Re-Verify Status</span>
+</button>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Stat 1 -->
+<div class="flex flex-col gap-3 rounded-xl p-6 bg-white dark:bg-surface-dark border border-slate-200 dark:border-[#323f67] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-green-500">gpp_good</span>
+</div>
+<p class="text-slate-500 dark:text-[#92a0c9] text-sm font-medium uppercase tracking-wider">System Integrity</p>
+<div class="flex items-baseline gap-2">
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">Secure</p>
+<span class="flex size-2 rounded-full bg-green-500 animate-pulse"></span>
+</div>
+<div class="flex items-center gap-1 text-green-600 dark:text-[#0bda62] text-sm font-medium">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>No vulnerabilities found</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="flex flex-col gap-3 rounded-xl p-6 bg-white dark:bg-surface-dark border border-slate-200 dark:border-[#323f67] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">lock</span>
+</div>
+<p class="text-slate-500 dark:text-[#92a0c9] text-sm font-medium uppercase tracking-wider">CSP Enforcement</p>
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">Strict</p>
+<div class="flex items-center gap-1 text-slate-500 dark:text-[#92a0c9] text-sm font-medium">
+<span class="material-symbols-outlined text-sm">block</span>
+<span>0 Violations detected</span>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="flex flex-col gap-3 rounded-xl p-6 bg-white dark:bg-surface-dark border border-slate-200 dark:border-[#323f67] shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-orange-500">visibility_off</span>
+</div>
+<p class="text-slate-500 dark:text-[#92a0c9] text-sm font-medium uppercase tracking-wider">Tracker Detection</p>
+<p class="text-slate-900 dark:text-white tracking-tight text-3xl font-bold">0 Active</p>
+<div class="flex items-center gap-1 text-orange-600 dark:text-[#fa6538] text-sm font-medium">
+<span class="material-symbols-outlined text-sm">trending_down</span>
+<span>-100% Tracking</span>
+</div>
+</div>
+</div>
+<!-- Main Grid: CSP & Data -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- CSP Code Visualizer -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Content Security Policy (CSP)</h2>
+<span class="text-xs font-mono text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded">Status: ACTIVE</span>
+</div>
+<div class="relative rounded-xl overflow-hidden bg-[#0d1117] border border-slate-800 shadow-xl group">
+<div class="absolute top-4 right-4 z-10">
+<button class="text-xs text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 px-2 py-1 rounded transition-colors">Copy</button>
+</div>
+<!-- Mac-style window controls -->
+<div class="flex gap-1.5 px-4 py-3 bg-[#161b22] border-b border-slate-800">
+<div class="size-2.5 rounded-full bg-red-500"></div>
+<div class="size-2.5 rounded-full bg-yellow-500"></div>
+<div class="size-2.5 rounded-full bg-green-500"></div>
+</div>
+<div class="p-4 overflow-x-auto">
+<pre class="text-xs md:text-sm font-mono leading-relaxed text-slate-300"><span class="text-purple-400">default-src</span> <span class="text-orange-300">'self'</span>;
+<span class="text-purple-400">script-src</span> <span class="text-orange-300">'self'</span>;
+<span class="text-purple-400">object-src</span> <span class="text-orange-300">'none'</span>;
+<span class="text-purple-400">connect-src</span> <span class="text-orange-300">'none'</span>; 
+<span class="text-slate-500 italic">// All external connections blocked</span>
+<span class="text-purple-400">img-src</span> <span class="text-orange-300">'self'</span> <span class="text-blue-300">data:</span>;
+<span class="text-purple-400">style-src</span> <span class="text-orange-300">'self'</span> <span class="text-orange-300">'unsafe-inline'</span>;
+<span class="text-purple-400">frame-ancestors</span> <span class="text-orange-300">'none'</span>;</pre>
+</div>
+<div class="px-4 py-2 bg-[#161b22] border-t border-slate-800 flex justify-between items-center text-xs text-slate-500">
+<span>manifest.json</span>
+<span>Last Verified: 2s ago</span>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                                Our CSP is the strictest in the industry. We explicitly block <span class="font-mono text-primary bg-primary/10 px-1 rounded">connect-src</span> to ensure no data can ever leave your device, even if the application were compromised.
+                            </p>
+</div>
+<!-- Right Column: Data & Perms -->
+<div class="flex flex-col gap-8">
+<!-- Data Storage Card -->
+<div class="flex flex-col gap-4">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Data Sovereignty</h2>
+<div class="bg-white dark:bg-surface-dark p-6 rounded-xl border border-slate-200 dark:border-[#323f67] shadow-sm flex flex-col gap-6">
+<!-- Diagram -->
+<div class="flex flex-col gap-3">
+<div class="flex justify-between text-sm font-medium">
+<span class="text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-base">hard_drive</span>
+                                                Local Storage (IndexedDB)
+                                            </span>
+<span class="text-slate-900 dark:text-white">24.5 MB Used</span>
+</div>
+<div class="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[12%] rounded-full"></div>
+</div>
+</div>
+<div class="flex flex-col gap-3 opacity-50">
+<div class="flex justify-between text-sm font-medium">
+<span class="text-slate-500 dark:text-slate-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">cloud_off</span>
+                                                Cloud Sync
+                                            </span>
+<span class="text-slate-500 dark:text-slate-400">0 B (Disabled)</span>
+</div>
+<div class="h-3 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+<!-- Empty bar implies 0 usage -->
+</div>
+</div>
+<div class="mt-2 p-3 bg-primary/5 border border-primary/10 rounded-lg flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl mt-0.5">info</span>
+<p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                            All forensic data is persisted locally in your browser's IndexedDB. We do not operate servers to store user data.
+                                        </p>
+</div>
+</div>
+</div>
+<!-- Permission Audit -->
+<div class="flex flex-col gap-4">
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight">Permission Audit</h2>
+<div class="bg-white dark:bg-surface-dark rounded-xl border border-slate-200 dark:border-[#323f67] shadow-sm overflow-hidden">
+<div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white">activeTab</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Required for on-page forensic analysis</span>
+</div>
+</div>
+<span class="text-xs font-bold text-green-600 dark:text-green-500 bg-green-100 dark:bg-green-900/20 px-2 py-1 rounded">ALLOWED</span>
+</div>
+<div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-green-500/20 text-green-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">check</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-white">unlimitedStorage</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Required for storing logs locally</span>
+</div>
+</div>
+<span class="text-xs font-bold text-green-600 dark:text-green-500 bg-green-100 dark:bg-green-900/20 px-2 py-1 rounded">ALLOWED</span>
+</div>
+<div class="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors opacity-75">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">close</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-500 dark:text-slate-400 line-through">google-analytics</span>
+<span class="text-xs text-slate-400">Tracking libraries</span>
+</div>
+</div>
+<span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">BLOCKED</span>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors opacity-75">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-lg">close</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-500 dark:text-slate-400 line-through">remote-code</span>
+<span class="text-xs text-slate-400">External script loading</span>
+</div>
+</div>
+<span class="text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded">BLOCKED</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-8 border-t border-slate-200 dark:border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+<p>© 2024 PrivacyLens. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">code</span>
+                                View Source on GitHub
+                             </a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<style>
+        /* Custom scrollbar for webkit browsers */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: rgba(156, 163, 175, 0.5);
+            border-radius: 20px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: rgba(156, 163, 175, 0.8);
+        }
+        
+        /* Spin animation for refresh button */
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</body></html>

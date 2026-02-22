@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Privacy Timeline Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1349ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101522",
+                        "card-dark": "#1d2333",
+                        "border-dark": "#2d3748",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for timeline */
+        .timeline-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background-color: #2d3748;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-white overflow-hidden h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-border-dark bg-white dark:bg-background-dark px-6 py-3 z-20">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">security</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Privacy Forensic Tool</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex gap-2">
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 bg-slate-100 dark:bg-card-dark hover:bg-slate-200 dark:hover:bg-[#2a3449] transition-colors text-slate-600 dark:text-slate-300 px-3">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 bg-slate-100 dark:bg-card-dark hover:bg-slate-200 dark:hover:bg-[#2a3449] transition-colors text-slate-600 dark:text-slate-300 px-3">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-slate-200 dark:border-border-dark" data-alt="User avatar profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9azjP4NhORCcylRzVcE6NIj1ux9jjOyGpSP-1WnYZHsHI0NL7vvFfI0ih0QBAor3AqEcftJJM9VwJg77aawmwKDstoIuVsW9-4vbHRP3cgNuDk_yPN3vdebI5jVv3wPZTJapffKrlw4zMXWXDgR32AUd1GQUn_Q_hTpkH90N6y1azT25uKmxo5jKeQzh0egzIzys_zkzvOSd88PrwzTK5FxgqdE6G6k5CFOkavLNtCIJz3eKqPsEmNIZ_kM0Ygcq-aRUw9eC78w");'></div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Filters -->
+<aside class="w-80 flex-none flex flex-col border-r border-slate-200 dark:border-border-dark bg-white dark:bg-[#151b2b] overflow-y-auto">
+<div class="p-5 flex flex-col gap-6">
+<!-- Search -->
+<div>
+<label class="text-sm font-semibold mb-2 block text-slate-500 dark:text-slate-400">Filter Domain</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+<input class="w-full bg-slate-50 dark:bg-card-dark border border-slate-200 dark:border-border-dark rounded-lg pl-10 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-white placeholder-slate-400" placeholder="e.g. google.com" type="text"/>
+</div>
+</div>
+<!-- Calendar Picker Mini -->
+<div>
+<label class="text-sm font-semibold mb-3 block text-slate-500 dark:text-slate-400">Date Range</label>
+<div class="bg-slate-50 dark:bg-card-dark rounded-lg p-3 border border-slate-200 dark:border-border-dark">
+<div class="flex items-center justify-between mb-3">
+<button class="p-1 hover:bg-slate-200 dark:hover:bg-white/10 rounded"><span class="material-symbols-outlined text-[18px]">chevron_left</span></button>
+<span class="text-sm font-bold">October 2023</span>
+<button class="p-1 hover:bg-slate-200 dark:hover:bg-white/10 rounded"><span class="material-symbols-outlined text-[18px]">chevron_right</span></button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-xs mb-2 text-slate-400">
+<span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center text-xs">
+<!-- Placeholder days -->
+<div class="p-1 text-slate-500">28</div><div class="p-1 text-slate-500">29</div><div class="p-1 text-slate-500">30</div>
+<button class="p-1 hover:bg-primary/20 rounded">1</button>
+<button class="p-1 hover:bg-primary/20 rounded">2</button>
+<button class="p-1 hover:bg-primary/20 rounded">3</button>
+<button class="p-1 hover:bg-primary/20 rounded">4</button>
+<button class="p-1 bg-primary text-white rounded font-bold shadow-sm shadow-primary/50">5</button>
+<button class="p-1 hover:bg-primary/20 rounded">6</button>
+<button class="p-1 hover:bg-primary/20 rounded">7</button>
+</div>
+</div>
+</div>
+<!-- Event Categories -->
+<div>
+<label class="text-sm font-semibold mb-3 block text-slate-500 dark:text-slate-400">Event Categories</label>
+<div class="flex flex-col gap-2">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input checked="" class="peer size-4 appearance-none rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-card-dark checked:bg-primary checked:border-primary focus:ring-1 focus:ring-primary/30 transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100 text-[12px] pointer-events-none font-bold">check</span>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Tracker Blocked</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input checked="" class="peer size-4 appearance-none rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-card-dark checked:bg-primary checked:border-primary focus:ring-1 focus:ring-primary/30 transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100 text-[12px] pointer-events-none font-bold">check</span>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Cookie Set</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input class="peer size-4 appearance-none rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-card-dark checked:bg-primary checked:border-primary focus:ring-1 focus:ring-primary/30 transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100 text-[12px] pointer-events-none font-bold">check</span>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Fingerprinting Attempt</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="relative flex items-center">
+<input checked="" class="peer size-4 appearance-none rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-card-dark checked:bg-primary checked:border-primary focus:ring-1 focus:ring-primary/30 transition-all" type="checkbox"/>
+<span class="material-symbols-outlined absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-white opacity-0 peer-checked:opacity-100 text-[12px] pointer-events-none font-bold">check</span>
+</div>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Consent Violations</span>
+</label>
+</div>
+</div>
+<!-- Risk Level -->
+<div>
+<label class="text-sm font-semibold mb-3 block text-slate-500 dark:text-slate-400">Risk Severity</label>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 px-3 rounded-lg border border-red-500/30 bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-semibold hover:bg-red-500/20 transition-colors">High</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-600 dark:text-amber-400 text-xs font-semibold hover:bg-amber-500/20 transition-colors">Med</button>
+<button class="flex-1 py-1.5 px-3 rounded-lg border border-slate-200 dark:border-border-dark bg-slate-50 dark:bg-card-dark text-slate-500 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">Low</button>
+</div>
+</div>
+</div>
+<div class="mt-auto p-5 border-t border-slate-200 dark:border-border-dark">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_alt</span>
+                    Apply Filters
+                </button>
+</div>
+</aside>
+<!-- Main Timeline Feed -->
+<main class="flex-1 flex flex-col h-full min-w-0 bg-slate-50/50 dark:bg-[#0f141e] relative">
+<!-- Page Header + Stats -->
+<div class="flex-none p-6 md:px-10 pb-4 border-b border-slate-200 dark:border-border-dark bg-white/50 dark:bg-[#101522]/80 backdrop-blur-md sticky top-0 z-10">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Timeline Dashboard</h1>
+<p class="text-slate-500 dark:text-[#92a0c9] text-sm">Real-time forensic log of tracker activity and data exfiltration attempts.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-200 dark:bg-card-dark text-slate-700 dark:text-slate-200 text-sm font-medium rounded-lg hover:bg-slate-300 dark:hover:bg-[#2a3449] transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                            Export Log
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary text-sm font-medium rounded-lg hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+                            Live Update
+                        </button>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-3 mb-1">
+<div class="p-1.5 rounded-md bg-blue-500/10 text-blue-500"><span class="material-symbols-outlined text-[20px]">shield</span></div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Total Events Today</p>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white">342</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-xl border border-red-500/30 dark:border-red-900/50 shadow-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 p-10 bg-red-500/5 rounded-full -mr-6 -mt-6"></div>
+<div class="flex items-center gap-3 mb-1 relative z-10">
+<div class="p-1.5 rounded-md bg-red-500/10 text-red-500"><span class="material-symbols-outlined text-[20px]">gavel</span></div>
+<p class="text-red-600 dark:text-red-400 text-xs font-medium uppercase tracking-wider">Consent Violations</p>
+</div>
+<p class="text-2xl font-bold text-slate-900 dark:text-white relative z-10">15</p>
+</div>
+<div class="bg-white dark:bg-card-dark p-4 rounded-xl border border-slate-200 dark:border-border-dark shadow-sm">
+<div class="flex items-center gap-3 mb-1">
+<div class="p-1.5 rounded-md bg-amber-500/10 text-amber-500"><span class="material-symbols-outlined text-[20px]">hub</span></div>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium uppercase tracking-wider">Top Network</p>
+</div>
+<p class="text-lg font-bold text-slate-900 dark:text-white truncate">Google Analytics</p>
+</div>
+</div>
+</div>
+<!-- Feed Content -->
+<div class="flex-1 overflow-y-auto timeline-scroll p-6 md:px-10">
+<div class="max-w-5xl mx-auto space-y-8 pb-20">
+<!-- Day Group: Today -->
+<div class="relative">
+<div class="sticky top-0 z-10 py-2 bg-slate-50/95 dark:bg-[#0f141e]/95 backdrop-blur mb-4 flex items-center gap-4">
+<span class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Today, Oct 5</span>
+<div class="h-px flex-1 bg-slate-200 dark:border-border-dark"></div>
+</div>
+<div class="space-y-3">
+<!-- Event Card: High Risk -->
+<div class="group relative flex flex-col md:flex-row gap-4 bg-white dark:bg-card-dark p-4 rounded-lg border-l-4 border-l-red-500 border-y border-r border-slate-200 dark:border-border-dark hover:border-r-slate-300 dark:hover:border-slate-600 transition-all shadow-sm">
+<div class="flex flex-col items-center md:items-start min-w-[80px] gap-1">
+<span class="font-mono text-sm text-slate-500 dark:text-slate-400">14:02:45</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-red-500/10 text-red-600 dark:text-red-400 uppercase tracking-wide">Blocked</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-none">
+<span class="material-symbols-outlined text-[14px] text-slate-600 dark:text-slate-300">visibility_off</span>
+</div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate">
+<span class="text-red-600 dark:text-red-400">facebook.com</span> attempted canvas fingerprinting
+                                        </h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 mb-3 ml-8">
+                                        Source: <span class="text-slate-700 dark:text-slate-300 font-medium">nytimes.com</span> • Network: Meta
+                                    </p>
+<!-- Accordion / Details (Expanded for demo) -->
+<div class="ml-8 bg-slate-50 dark:bg-[#151b2b] rounded border border-slate-200 dark:border-border-dark p-3">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+<div>
+<span class="block text-slate-400 mb-1 uppercase text-[10px]">Script Source</span>
+<span class="break-all text-slate-600 dark:text-slate-300">https://connect.facebook.net/en_US/fbevents.js</span>
+</div>
+<div>
+<span class="block text-slate-400 mb-1 uppercase text-[10px]">Method</span>
+<span class="text-red-500">HTMLCanvasElement.toDataURL()</span>
+</div>
+</div>
+<div class="mt-3 flex gap-2">
+<button class="text-xs text-primary hover:text-blue-400 font-medium flex items-center gap-1">
+                                                View Source Code <span class="material-symbols-outlined text-[12px]">open_in_new</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex-none flex items-start justify-end">
+<button class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Event Card: Standard -->
+<div class="group flex flex-col md:flex-row gap-4 bg-white dark:bg-card-dark p-4 rounded-lg border-l-4 border-l-primary border-y border-r border-slate-200 dark:border-border-dark hover:border-r-slate-300 dark:hover:border-slate-600 transition-all shadow-sm items-center">
+<div class="flex flex-col items-center md:items-start min-w-[80px] gap-1">
+<span class="font-mono text-sm text-slate-500 dark:text-slate-400">13:58:12</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary uppercase tracking-wide">Flagged</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-none">
+<span class="material-symbols-outlined text-[14px] text-slate-600 dark:text-slate-300">cookie</span>
+</div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                                            Third-party cookie set by <span class="text-primary">google-analytics.com</span>
+</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 ml-8">
+                                        Source: <span class="text-slate-700 dark:text-slate-300 font-medium">medium.com</span> • Type: Analytics
+                                    </p>
+</div>
+<div class="flex-none">
+<button class="text-xs font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white flex items-center gap-1 bg-slate-100 dark:bg-white/5 px-3 py-1.5 rounded-md transition-colors">
+                                        Details <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Event Card: Standard -->
+<div class="group flex flex-col md:flex-row gap-4 bg-white dark:bg-card-dark p-4 rounded-lg border-l-4 border-l-amber-500 border-y border-r border-slate-200 dark:border-border-dark hover:border-r-slate-300 dark:hover:border-slate-600 transition-all shadow-sm items-center">
+<div class="flex flex-col items-center md:items-start min-w-[80px] gap-1">
+<span class="font-mono text-sm text-slate-500 dark:text-slate-400">13:45:00</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-500 uppercase tracking-wide">Warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-none">
+<span class="material-symbols-outlined text-[14px] text-slate-600 dark:text-slate-300">location_on</span>
+</div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                                            Location access requested by <span class="text-amber-600 dark:text-amber-500">weather.com</span>
+</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 ml-8">
+                                        Source: <span class="text-slate-700 dark:text-slate-300 font-medium">weather.com</span> • Status: Denied by User
+                                    </p>
+</div>
+<div class="flex-none">
+<button class="text-xs font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white flex items-center gap-1 bg-slate-100 dark:bg-white/5 px-3 py-1.5 rounded-md transition-colors">
+                                        Details <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Day Group: Yesterday -->
+<div class="relative pt-4">
+<div class="sticky top-0 z-10 py-2 bg-slate-50/95 dark:bg-[#0f141e]/95 backdrop-blur mb-4 flex items-center gap-4">
+<span class="text-sm font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Yesterday, Oct 4</span>
+<div class="h-px flex-1 bg-slate-200 dark:border-border-dark"></div>
+</div>
+<div class="space-y-3 opacity-80 hover:opacity-100 transition-opacity">
+<!-- Event Card -->
+<div class="group flex flex-col md:flex-row gap-4 bg-white dark:bg-card-dark p-4 rounded-lg border-l-4 border-l-slate-400 dark:border-l-slate-600 border-y border-r border-slate-200 dark:border-border-dark hover:border-r-slate-300 dark:hover:border-slate-600 transition-all shadow-sm items-center">
+<div class="flex flex-col items-center md:items-start min-w-[80px] gap-1">
+<span class="font-mono text-sm text-slate-500 dark:text-slate-400">18:30:22</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 uppercase tracking-wide">Allowed</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-none">
+<span class="material-symbols-outlined text-[14px] text-slate-600 dark:text-slate-300">storage</span>
+</div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                                            Local Storage access by <span class="text-slate-700 dark:text-slate-300">amazon.com</span>
+</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 ml-8">
+                                        Source: <span class="text-slate-700 dark:text-slate-300 font-medium">amazon.com</span> • Type: Functional
+                                    </p>
+</div>
+<div class="flex-none">
+<button class="text-xs font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white flex items-center gap-1 bg-slate-100 dark:bg-white/5 px-3 py-1.5 rounded-md transition-colors">
+                                        Details <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Event Card -->
+<div class="group flex flex-col md:flex-row gap-4 bg-white dark:bg-card-dark p-4 rounded-lg border-l-4 border-l-primary border-y border-r border-slate-200 dark:border-border-dark hover:border-r-slate-300 dark:hover:border-slate-600 transition-all shadow-sm items-center">
+<div class="flex flex-col items-center md:items-start min-w-[80px] gap-1">
+<span class="font-mono text-sm text-slate-500 dark:text-slate-400">11:15:10</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-primary/10 text-primary uppercase tracking-wide">Blocked</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<div class="size-6 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center flex-none">
+<span class="material-symbols-outlined text-[14px] text-slate-600 dark:text-slate-300">ads_click</span>
+</div>
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                                            Cross-site tracking pixel <span class="text-primary">doubleclick.net</span>
+</h3>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 ml-8">
+                                        Source: <span class="text-slate-700 dark:text-slate-300 font-medium">cnn.com</span> • Network: Google
+                                    </p>
+</div>
+<div class="flex-none">
+<button class="text-xs font-medium text-slate-500 hover:text-primary dark:text-slate-400 dark:hover:text-white flex items-center gap-1 bg-slate-100 dark:bg-white/5 px-3 py-1.5 rounded-md transition-colors">
+                                        Details <span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Loading State / Infinite Scroll Trigger -->
+<div class="py-8 flex flex-col items-center justify-center text-slate-400 gap-2">
+<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+<span class="text-xs font-medium">Loading historical events...</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

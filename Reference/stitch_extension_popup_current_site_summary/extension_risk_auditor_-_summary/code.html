@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Extension Risk Auditor</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1349ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101522",
+                        "surface-dark": "#1e2433",
+                        "border-dark": "#232c48",
+                        "risk-high": "#ef4444",
+                        "risk-med": "#f59e0b",
+                        "risk-low": "#10b981",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for sidebar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #111522;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #232c48;
+            border-radius: 3px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #323f67;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark bg-[#111522] px-6 py-3 z-20">
+<div class="flex items-center gap-4 text-white">
+<div class="size-8 flex items-center justify-center rounded bg-primary/20 text-primary">
+<span class="material-symbols-outlined">security</span>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">Extension Risk Auditor</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="hidden md:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#92a0c9] flex border-none bg-surface-dark items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-white focus:outline-0 focus:ring-0 border-none bg-surface-dark focus:border-none h-full placeholder:text-[#92a0c9] px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search extensions..." value=""/>
+</div>
+</div>
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary hover:bg-primary/90 transition-colors text-white text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Scan Now</span>
+</button>
+<div class="flex items-center gap-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-surface-dark" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA9pf5ks17GE180qCwVw0EzLYYNgPHSJ2cfwrezFY5Wuy_MtdkrFR3Mo0XXI0YmDRyAl2rKzRbE7TyB0JfV1_-hsKVrilXNsyIKlvdU0uy8C3yNQI4TTo4UtIPaiqzqaEZRuACkj2bzw0rdMnmy9OJnK8hVKOlPoWHeCMhfbSiClwMOe8AQHqgxvuiWwTTVizqGx8D0lU9lPrVJhnb9SC7MbNziJzyuKh4xPwO2u3_ofP13jP4AvpjMG3x26uXPJwRfMCmmG4xzdw");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Left Sidebar: Extension List -->
+<aside class="w-full max-w-[380px] bg-[#111522] border-r border-border-dark flex flex-col z-10 hidden md:flex">
+<div class="p-5 border-b border-border-dark">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white text-base font-bold">Installed Extensions</h3>
+<span class="text-xs font-medium text-[#92a0c9] bg-surface-dark px-2 py-1 rounded">24 Total</span>
+</div>
+<!-- Mini Stats in Sidebar -->
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-dark rounded p-3 border border-border-dark">
+<p class="text-[#92a0c9] text-xs uppercase font-semibold">Avg Risk</p>
+<p class="text-white text-lg font-bold">48/100</p>
+</div>
+<div class="bg-risk-high/10 rounded p-3 border border-risk-high/20">
+<p class="text-risk-high text-xs uppercase font-semibold">Critical</p>
+<p class="text-risk-high text-lg font-bold">3 Found</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2">
+<!-- Selected Item (High Risk) -->
+<div class="flex items-center gap-3 bg-primary/10 border border-primary/30 rounded-lg p-3 cursor-pointer group hover:bg-primary/20 transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-md size-10 shrink-0" data-alt="Unknown Video Downloader Icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxd5VpX3187Ol6CLYP8rQvxDdfbKukG1CcOECO1bCEi8GE0PKSldORorwgEeL0CE5oMK0wwdI2EZOnK5d3nDkUVLN1Ts5KP5LHktDsUj-FmjFlLVHa6JHZyH2_rJRemrO92Nf4FQ94y-qkckV3xmdtugaBqgiboqUn51QM5vm2nbMLUWcuMR0S8vFz7Bbv5lNVyOSeQyPWFmRqKgqpaiaqQI2uR-CEBX51DN2u0BFTLdO7Q_pS6su_oEs_e_r_4vqa56kEhG5dvQ");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-center">
+<p class="text-white text-sm font-semibold truncate">Unknown Video Downloader</p>
+<span class="flex size-2 rounded-full bg-risk-high shrink-0"></span>
+</div>
+<p class="text-risk-high text-xs font-medium mt-0.5">Risk Score: 92 (Critical)</p>
+</div>
+</div>
+<!-- Medium Risk Item -->
+<div class="flex items-center gap-3 bg-transparent hover:bg-surface-dark border border-transparent hover:border-border-dark rounded-lg p-3 cursor-pointer transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-md size-10 shrink-0" data-alt="Grammarly Icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDxqeMGJKwdKAlvby9rSNap62P0d1hDLYwYHe_Y8yRDXuehsAeQoEy1KXf1sDPyHhQGquSR8D_XCykWoeg2kOKZpwPuPqjrpeGgsYFK1zwqJcpuo9np_Z-px66iBfNh7Ov0BKb6GgPOfAV4cSoL0MbQ8s6MNZ31tfgjqf_H87ecz2idmAW5xtFM8BXA2qAeGqhGFHUZI51Zx6bShFdo7GdpZuyfNXEHtLVSWW_WFRoF6Lpudm3kP_u0rTLBTYCsfnj4XUD4J28pPg");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-center">
+<p class="text-white text-sm font-medium truncate">Grammarly</p>
+<span class="flex size-2 rounded-full bg-risk-med shrink-0"></span>
+</div>
+<p class="text-[#92a0c9] text-xs mt-0.5">Risk Score: 45 (Medium)</p>
+</div>
+</div>
+<!-- Safe Item -->
+<div class="flex items-center gap-3 bg-transparent hover:bg-surface-dark border border-transparent hover:border-border-dark rounded-lg p-3 cursor-pointer transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-md size-10 shrink-0" data-alt="Honey Icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCskRsQfQe1tzQfJXP-iIX4gazilGGiSzaxAcKeY36ULRAsPm4FT66s8vcL7yVG50cqVTk85I6HOTmaaS4wutWTJX8x8SDwopqiTZ3NsknK6R6PkAfutN2GiShmULIX4XCLe5eSWOCjN2ZDf8eWjyUBt7k7QHh1a0PypeYSS5tz1VHXB00RHHcldBfIh9qyqsx6ZXQfSdFZF2ZD40P9B-L8Dknh_isdinyst6u3OGlGb5jc0BW9tEFvO72I8vI7fszTcRdm5WbsnQ");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-center">
+<p class="text-white text-sm font-medium truncate">Honey</p>
+<span class="flex size-2 rounded-full bg-risk-low shrink-0"></span>
+</div>
+<p class="text-[#92a0c9] text-xs mt-0.5">Risk Score: 15 (Safe)</p>
+</div>
+</div>
+<!-- Safe Item 2 -->
+<div class="flex items-center gap-3 bg-transparent hover:bg-surface-dark border border-transparent hover:border-border-dark rounded-lg p-3 cursor-pointer transition-all">
+<div class="bg-center bg-no-repeat bg-cover rounded-md size-10 shrink-0" data-alt="Adblock Icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAibkypZcwXme-aeaGiAzHFc4jRadSgsF4W6gZ-6x7OxfMoWMshZOQO0xZ12CS2H6SVxsrqvqquOpYSezY2HYxXbL42kVFSm6xGiKjPw6pu96CMGnCC2DqeISy3EOTiwNjB-KPMD9v9tnGN8DgdFBBGL1pSnZuoiLn5wctLtCxQTxcl_C02VwZotinYGen7QVMGYzt4DGk8s8Yi1uPObvOEEhOVi1_EeuX5_-4JO-XjBC_dz5gZCKCF01DvjAx_hX6VYUnf2YUy_g");'></div>
+<div class="flex flex-col flex-1 min-w-0">
+<div class="flex justify-between items-center">
+<p class="text-white text-sm font-medium truncate">Adblock Plus</p>
+<span class="flex size-2 rounded-full bg-risk-low shrink-0"></span>
+</div>
+<p class="text-[#92a0c9] text-xs mt-0.5">Risk Score: 12 (Safe)</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Content: Detail View -->
+<div class="flex-1 flex flex-col h-full overflow-y-auto custom-scrollbar bg-background-light dark:bg-[#0b0e17] p-6 lg:p-10">
+<!-- Detail Header -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+<div class="flex items-center gap-5">
+<div class="bg-center bg-no-repeat bg-cover rounded-xl size-20 shadow-lg" data-alt="Extension Large Icon" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBt_2usNZt4vJBgLwtgYqaUbMAdk3zxBqx43jlLWYEKNtUa0cun-rPPvQOFDJVcTZ67Jyfc8nxaaQROyQOaAr5YXk6rDJHofmi9BVGvwdtFQNiIv6-BVuaMhm81KJWFh9H7ZyLgTHfs5mMYkUFVPH6HPeNKZHAHr3ec4i1p8zLYarmlYtJFhKsvFLPI9EJnvgY6vXQYk5c0xj7ajwqSbTW7NKMGbkxQDVhgI7_fQ9AJP4_XMyYQMul6DQFRBP5FIh3u0_dqhiJ4Rg");'></div>
+<div>
+<h1 class="text-3xl font-bold text-white tracking-tight">Unknown Video Downloader</h1>
+<div class="flex items-center gap-3 mt-2 text-[#92a0c9]">
+<span class="text-sm">Version 2.1.4</span>
+<span class="size-1 rounded-full bg-[#92a0c9]"></span>
+<span class="text-sm">ID: ghjklmnbvcxz...</span>
+<span class="size-1 rounded-full bg-[#92a0c9]"></span>
+<span class="text-sm flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> Installed 2 days ago</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-dark border border-border-dark text-white hover:bg-[#232c48] transition-colors font-medium text-sm">
+<span class="material-symbols-outlined text-[18px]">power_settings_new</span>
+                        Disable
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-risk-high text-white hover:bg-red-600 transition-colors font-medium text-sm shadow-lg shadow-risk-high/20">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                        Uninstall
+                    </button>
+</div>
+</div>
+<!-- Dashboard Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
+<!-- Risk Score Card -->
+<div class="lg:col-span-4 flex flex-col bg-surface-dark rounded-xl border border-border-dark p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-risk-high/10 rounded-full blur-3xl -mr-10 -mt-10"></div>
+<h3 class="text-white font-semibold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-risk-high">warning</span> Risk Analysis
+                    </h3>
+<div class="flex flex-col items-center justify-center flex-1">
+<div class="relative size-40 flex items-center justify-center">
+<!-- Simple SVG Gauge Visualization -->
+<svg class="size-full rotate-[135deg]" viewbox="0 0 36 36">
+<path class="text-[#2a3449]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="75, 100" stroke-width="3"></path>
+<path class="text-risk-high drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="68, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<div class="absolute flex flex-col items-center">
+<span class="text-5xl font-bold text-white">92</span>
+<span class="text-xs uppercase font-bold text-risk-high tracking-widest mt-1">Critical</span>
+</div>
+</div>
+<p class="text-center text-[#92a0c9] text-sm mt-4 px-4">
+                            Score indicates high probability of privacy violation due to broad permissions.
+                        </p>
+</div>
+</div>
+<!-- Forensic Details -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<!-- Why This Score -->
+<div class="bg-surface-dark rounded-xl border border-border-dark p-6">
+<h3 class="text-white font-semibold mb-3">Why this score?</h3>
+<p class="text-[#cbd5e1] text-sm leading-relaxed">
+                            This extension requests <span class="text-risk-high font-mono bg-risk-high/10 px-1 rounded mx-1">&lt;all_urls&gt;</span> access, allowing it to read and change all your data on the websites you visit. Furthermore, our heuristic analysis detected <span class="text-white font-medium">background network requests</span> to a known analytics domain that is not related to the core functionality of a video downloader.
+                        </p>
+</div>
+<!-- Permission Matrix -->
+<div class="bg-surface-dark rounded-xl border border-border-dark p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-white font-semibold">Permissions Requested</h3>
+<button class="text-primary text-xs font-semibold hover:underline">View Manifest</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#2a3449]/50 border border-risk-high/30">
+<span class="material-symbols-outlined text-risk-high">language</span>
+<div>
+<p class="text-white text-sm font-medium font-mono">&lt;all_urls&gt;</p>
+<p class="text-risk-high text-xs">High Impact</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#2a3449]/50 border border-risk-high/30">
+<span class="material-symbols-outlined text-risk-high">cloud_sync</span>
+<div>
+<p class="text-white text-sm font-medium font-mono">webRequest</p>
+<p class="text-risk-high text-xs">High Impact</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#2a3449]/50 border border-risk-med/30">
+<span class="material-symbols-outlined text-risk-med">tab</span>
+<div>
+<p class="text-white text-sm font-medium font-mono">tabs</p>
+<p class="text-risk-med text-xs">Medium Impact</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#2a3449]/50 border border-border-dark">
+<span class="material-symbols-outlined text-[#92a0c9]">cookie</span>
+<div>
+<p class="text-white text-sm font-medium font-mono">cookies</p>
+<p class="text-[#92a0c9] text-xs">Low Impact</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-3 rounded-lg bg-[#2a3449]/50 border border-border-dark">
+<span class="material-symbols-outlined text-[#92a0c9]">folder_open</span>
+<div>
+<p class="text-white text-sm font-medium font-mono">storage</p>
+<p class="text-[#92a0c9] text-xs">Low Impact</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Network Activity Monitor -->
+<div class="bg-surface-dark rounded-xl border border-border-dark flex-1 flex flex-col min-h-[300px]">
+<div class="p-6 border-b border-border-dark flex justify-between items-center">
+<div>
+<h3 class="text-white font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary animate-pulse">leak_add</span> Network Activity Monitor
+                        </h3>
+<p class="text-[#92a0c9] text-sm mt-1">Real-time background requests initiated by this extension.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 rounded bg-[#2a3449] text-white text-xs font-medium hover:bg-[#323f67] transition">Pause Log</button>
+<button class="px-3 py-1.5 rounded bg-[#2a3449] text-white text-xs font-medium hover:bg-[#323f67] transition">Export CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-[#232c48] text-[#92a0c9] text-xs uppercase font-semibold">
+<tr>
+<th class="px-6 py-3">Time</th>
+<th class="px-6 py-3">Method</th>
+<th class="px-6 py-3">Domain</th>
+<th class="px-6 py-3">Path</th>
+<th class="px-6 py-3">Size</th>
+<th class="px-6 py-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#232c48] font-mono text-sm">
+<tr class="hover:bg-[#2a3449]/50 transition-colors">
+<td class="px-6 py-3 text-[#92a0c9]">10:42:05</td>
+<td class="px-6 py-3 text-risk-med">POST</td>
+<td class="px-6 py-3 text-white">tracking-analytics.com</td>
+<td class="px-6 py-3 text-[#92a0c9] max-w-[200px] truncate">/v1/collect/userdata</td>
+<td class="px-6 py-3 text-white">2.4kb</td>
+<td class="px-6 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/10 text-green-500">200 OK</span></td>
+</tr>
+<tr class="hover:bg-[#2a3449]/50 transition-colors bg-[#232c48]/30">
+<td class="px-6 py-3 text-[#92a0c9]">10:41:58</td>
+<td class="px-6 py-3 text-blue-400">GET</td>
+<td class="px-6 py-3 text-white">google.com</td>
+<td class="px-6 py-3 text-[#92a0c9] max-w-[200px] truncate">/search?q=vpn</td>
+<td class="px-6 py-3 text-white">14kb</td>
+<td class="px-6 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/10 text-green-500">200 OK</span></td>
+</tr>
+<tr class="hover:bg-[#2a3449]/50 transition-colors">
+<td class="px-6 py-3 text-[#92a0c9]">10:41:12</td>
+<td class="px-6 py-3 text-blue-400">GET</td>
+<td class="px-6 py-3 text-white">api.videodownloader.io</td>
+<td class="px-6 py-3 text-[#92a0c9] max-w-[200px] truncate">/config/update</td>
+<td class="px-6 py-3 text-white">1.2kb</td>
+<td class="px-6 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/10 text-green-500">200 OK</span></td>
+</tr>
+<tr class="hover:bg-[#2a3449]/50 transition-colors bg-[#232c48]/30">
+<td class="px-6 py-3 text-[#92a0c9]">10:40:45</td>
+<td class="px-6 py-3 text-risk-med">POST</td>
+<td class="px-6 py-3 text-white">tracking-analytics.com</td>
+<td class="px-6 py-3 text-[#92a0c9] max-w-[200px] truncate">/v1/heartbeat</td>
+<td class="px-6 py-3 text-white">0.5kb</td>
+<td class="px-6 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-500/10 text-green-500">200 OK</span></td>
+</tr>
+<tr class="hover:bg-[#2a3449]/50 transition-colors">
+<td class="px-6 py-3 text-[#92a0c9]">10:39:22</td>
+<td class="px-6 py-3 text-blue-400">GET</td>
+<td class="px-6 py-3 text-white">cdn.adserver.net</td>
+<td class="px-6 py-3 text-[#92a0c9] max-w-[200px] truncate">/scripts/injector.js</td>
+<td class="px-6 py-3 text-white">45kb</td>
+<td class="px-6 py-3"><span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-yellow-500/10 text-yellow-500">304 Not Modified</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

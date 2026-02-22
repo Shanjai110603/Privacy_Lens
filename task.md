@@ -1,0 +1,35 @@
+# PrivacyLens Development Task List
+
+- [x] Project Setup and Manifest Configuration [/]
+    - [/] Initialize `manifest.json` (MV3)
+    - [x] Create basic folder structure
+- [/] Core Infrastructure (Utils) [/]
+    - [ ] Implement `storageManager.js` (Local-only, TTL support)
+    - [ ] Implement `ruleEngine.js` (Risk detection logic)
+    - [ ] Implement `riskScoring.js` (Calculation logic)
+- [ ] Module 1: Website Data Access Monitor [ ]
+    - [ ] Implement content script `dataAccessInterceptor.js` (Monkey-patching APIs)
+    - [ ] Implement `MutationObserver` for storage changes
+    - [ ] Log data access events to local storage
+- [ ] Module 2: Consent & Compliance Intelligence [ ]
+    - [ ] Implement `consentDetector.js` to identify TCF, Cookiebot, OneTrust
+    - [ ] Correlate tracking timing with consent status
+- [ ] Module 3: Affiliate & Tracking Intelligence [ ]
+    - [ ] Implement `affiliateScanner.js` for link and cookie detection
+    - [ ] Background monitoring for affiliate attribution flows
+- [ ] Module 4: Extension Risk Analyzer [ ]
+    - [ ] Implement `extensionLifecycleLogger.js` in background
+    - [ ] Build analyzer for installed extensions permissions
+- [ ] Module 5: Trust Score Engine [ ]
+    - [ ] Implement `TrustScoreEngine.js` (0-100 scoring logic)
+    - [ ] Define weights for Cookie, Storage, and Extension risks
+- [ ] Module 6: User Impact Translator [ ]
+    - [ ] Implement `ImpactTranslator.js` (Technical -> Human readable)
+    - [ ] Create simple insight generators (e.g., "High Risk of Fingerprinting")
+- [ ] UI/UX Development [ ]
+    - [ ] Design "Trust Score" centered Popup
+    - [ ] Design "Trust Report" Dashboard (Summary view, not timeline)
+- [ ] Final Audit and Packaging [ ]
+    - [ ] Ensure 100% client-side compliance
+    - [ ] Verify "No outbound network" principle
+    - [ ] Document code for auditability

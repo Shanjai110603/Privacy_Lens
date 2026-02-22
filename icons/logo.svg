@@ -1,0 +1,52 @@
+<svg
+  width="128"
+  height="128"
+  viewBox="0 0 128 128"
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+>
+  <g transform="translate(0,0)">
+    <!-- Shield -->
+    <path
+      d="M24 22L64 12L104 22V62C104 84 86 104 64 112C42 104 24 84 24 62V22Z"
+      fill="#0F4C81"
+    />
+    <!-- Shield Accent -->
+    <path
+      d="M64 12L104 22V62C104 84 86 104 64 112V12Z"
+      fill="#1BC7B1"
+    />
+    <!-- Lens Ring -->
+    <circle
+      cx="64"
+      cy="58"
+      r="22"
+      stroke="#FFFFFF"
+      stroke-width="6"
+    />
+    <!-- Eye -->
+    <ellipse
+      cx="64"
+      cy="58"
+      rx="10"
+      ry="7"
+      fill="#0F4C81"
+    />
+    <circle
+      cx="67"
+      cy="55"
+      r="2"
+      fill="#FFFFFF"
+    />
+    <!-- Handle -->
+    <rect
+      x="78"
+      y="72"
+      width="20"
+      height="6"
+      rx="3"
+      transform="rotate(45 78 72)"
+      fill="#1BC7B1"
+    />
+  </g>
+</svg>

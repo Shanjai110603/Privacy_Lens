@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PrivacyLens Popup</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1349ec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111522",
+                        "surface-dark": "#1a2035", // Slightly lighter for cards
+                        "border-dark": "#232c48",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for clean popup look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111522; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232c48; 
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-black flex justify-center items-center min-h-screen p-4 sm:p-8">
+<!-- Popup Container: Simulating the Extension Window Constraints -->
+<div class="w-full max-w-[420px] bg-background-dark border border-border-dark rounded-xl shadow-2xl overflow-hidden flex flex-col relative h-[700px]">
+<!-- Header -->
+<header class="flex items-center justify-between border-b border-border-dark px-5 py-4 bg-[#111522]/95 backdrop-blur sticky top-0 z-10">
+<div class="flex items-center gap-3 text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-[24px]">shield_lock</span>
+</div>
+<h1 class="text-white text-base font-bold leading-tight tracking-wide">PrivacyLens</h1>
+</div>
+<div class="flex items-center gap-2">
+<!-- Protection Toggle -->
+<button class="group flex cursor-pointer items-center justify-center rounded-lg h-9 w-9 bg-border-dark text-white hover:bg-surface-dark transition-colors" title="Toggle Protection">
+<span class="material-symbols-outlined text-[20px] text-green-400">toggle_on</span>
+</button>
+<!-- Settings -->
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-9 w-9 bg-border-dark text-white hover:bg-surface-dark transition-colors" title="Settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content Area -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden pb-20">
+<!-- Hero Section: Score & URL -->
+<div class="flex flex-col items-center pt-8 pb-6 px-4">
+<!-- URL Display -->
+<div class="flex items-center gap-2 mb-6 bg-surface-dark/50 px-3 py-1.5 rounded-full border border-border-dark">
+<span class="material-symbols-outlined text-gray-400 text-[16px]">lock</span>
+<span class="text-gray-200 text-sm font-medium tracking-wide">example.com</span>
+</div>
+<!-- Circular Score Gauge -->
+<div class="relative size-40 mb-4 group cursor-default">
+<!-- SVG Circle Gauge -->
+<svg class="size-full -rotate-90 transform" viewbox="0 0 100 100">
+<!-- Background Circle -->
+<circle cx="50" cy="50" fill="none" r="42" stroke="#232c48" stroke-width="8"></circle>
+<!-- Progress Circle (72%) -->
+<circle class="drop-shadow-[0_0_10px_rgba(234,179,8,0.5)]" cx="50" cy="50" fill="none" r="42" stroke="#eab308" stroke-dasharray="264" stroke-dashoffset="74" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<!-- Inner Text -->
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-white text-4xl font-bold tracking-tight">72</span>
+<span class="text-yellow-400 text-xs font-semibold uppercase tracking-wider mt-1">Moderate</span>
+</div>
+<!-- Pulse Effect (Simulated) -->
+<div class="absolute inset-0 rounded-full border border-yellow-500/20 animate-pulse"></div>
+</div>
+<p class="text-gray-400 text-xs text-center max-w-[280px]">
+                    PrivacyLens is active. Some trackers were allowed due to site settings.
+                </p>
+</div>
+<!-- Stats Grid -->
+<div class="px-5 mb-6">
+<div class="grid grid-cols-2 gap-3">
+<!-- Stat Card 1 -->
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-surface-dark border border-border-dark hover:border-gray-600 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[20px]">ads_click</span>
+<span class="text-gray-400 text-xs font-medium">Trackers</span>
+</div>
+<p class="text-white text-2xl font-bold">14</p>
+</div>
+<!-- Stat Card 2 -->
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-surface-dark border border-border-dark hover:border-gray-600 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-[20px]">cookie</span>
+<span class="text-gray-400 text-xs font-medium">Cookies</span>
+</div>
+<p class="text-white text-2xl font-bold">32</p>
+</div>
+<!-- Stat Card 3 -->
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-surface-dark border border-border-dark hover:border-gray-600 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-red-400 text-[20px]">fingerprint</span>
+<span class="text-gray-400 text-xs font-medium">Fingerprints</span>
+</div>
+<p class="text-white text-2xl font-bold">2</p>
+</div>
+<!-- Stat Card 4 -->
+<div class="flex flex-col gap-1 rounded-xl p-4 bg-surface-dark border border-border-dark hover:border-gray-600 transition-colors">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-green-400 text-[20px]">security</span>
+<span class="text-gray-400 text-xs font-medium">Breaches</span>
+</div>
+<p class="text-white text-2xl font-bold">0</p>
+</div>
+</div>
+</div>
+<!-- Alerts List -->
+<div class="px-5">
+<h3 class="text-white text-sm font-bold uppercase tracking-wider mb-3 px-1 text-gray-500">High Priority Alerts</h3>
+<div class="flex flex-col gap-2">
+<!-- Alert Item 1 -->
+<div class="flex items-start gap-3 p-3 rounded-lg bg-[#232c48]/50 border border-red-500/20 hover:bg-[#232c48] transition-colors cursor-pointer">
+<div class="mt-0.5 text-red-500">
+<span class="material-symbols-outlined text-[20px]">lock_open_right</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-sm font-medium leading-snug">Unencrypted Login Form</p>
+<p class="text-gray-400 text-xs mt-0.5">Password fields detected on HTTP connection.</p>
+</div>
+<span class="material-symbols-outlined text-gray-500 text-[18px]">chevron_right</span>
+</div>
+<!-- Alert Item 2 -->
+<div class="flex items-start gap-3 p-3 rounded-lg bg-[#232c48]/50 border border-yellow-500/20 hover:bg-[#232c48] transition-colors cursor-pointer">
+<div class="mt-0.5 text-yellow-500">
+<span class="material-symbols-outlined text-[20px]">api</span>
+</div>
+<div class="flex-1">
+<p class="text-white text-sm font-medium leading-snug">Social Media Pixel</p>
+<p class="text-gray-400 text-xs mt-0.5">Facebook tracking pixel identified.</p>
+</div>
+<span class="material-symbols-outlined text-gray-500 text-[18px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Spacer for visual balance -->
+<div class="h-4"></div>
+</div>
+<!-- Footer Action -->
+<div class="absolute bottom-0 left-0 w-full p-5 bg-[#111522] border-t border-border-dark backdrop-blur-md">
+<button class="w-full flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-[0_0_15px_rgba(19,73,236,0.3)]">
+<span class="material-symbols-outlined text-[20px]">analytics</span>
+<span>View Detailed Forensics</span>
+</button>
+</div>
+</div>
+</body></html>
